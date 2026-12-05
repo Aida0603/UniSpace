@@ -1,0 +1,3 @@
+@model Student
+@{ ViewData["Title"] = "Студентті жою"; }
+<div class="page-heading"><p class="eyebrow danger-text">Қауіпті әрекет</p><h1>Студентті жою</h1></div><section class="content-card delete-card"><div class="empty-icon danger">!</div><h2>@Model.FirstName @Model.LastName жазбасын жоясыз ба?</h2><p>Бұл әрекетті кері қайтару мүмкін емес. Студенттің аватары да қауіпсіз түрде жойылады.</p><form method="post"><input type="hidden" asp-for="Id" /><a class="btn btn-outline-secondary" asp-action="Details" asp-route-id="@Model.Id">Бас тарту</a><button class="btn btn-danger" type="submit">Иә, жою</button></form></section>

@@ -1,0 +1,4 @@
+@model CreateStudentViewModel
+@{ ViewData["Title"] = "Студент қосу"; }
+<div class="page-heading"><p class="eyebrow">Жаңа жазба</p><h1>Студент қосу</h1><p>Студент туралы негізгі мәліметтерді толтырыңыз.</p></div><form method="post" enctype="multipart/form-data" class="content-card form-card"><partial name="_StudentForm" model="Model" /></form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

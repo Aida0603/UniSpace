@@ -1,0 +1,6 @@
+@model Student
+@inject UniSpace.Services.IProfileImageService Images
+@{ ViewData["Title"] = "Студент профилі"; }
+<div class="page-heading d-flex justify-content-between align-items-start flex-wrap gap-3"><div><p class="eyebrow">Студент профилі</p><h1>@Model.FirstName @Model.LastName</h1></div><div class="d-flex gap-2"><a class="btn btn-outline-secondary" asp-action="Index">Тізімге қайту</a>@if (User.IsInRole("Admin")) { <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.Id">Өңдеу</a> }</div></div>
+<section class="content-card profile-card"><div class="profile-hero"><div class="avatar-wrap">@if (Images.Exists(Model.ProfileImagePath)) { <img class="avatar avatar-profile" src="@Model.ProfileImagePath" alt="@Model.FirstName аватары" onerror="avatarFallback(this)" /> }<span class="avatar avatar-profile initials @(Images.Exists(Model.ProfileImagePath) ? "d-none" : "")">@(Model.FirstName[0])@(Model.LastName[0])</span></div><div><span class="course-badge">Белсенді студент</span><h2>@Model.FirstName @Model.LastName</h2><p>@Model.Specialty</p></div></div>
+<dl class="profile-details"><div><dt>Студент ID</dt><dd>#@Model.Id</dd></div><div><dt>Мамандығы</dt><dd>@Model.Specialty</dd></div><div><dt>Курс</dt><dd>@Model.Course курс</dd></div><div><dt>Топ</dt><dd>@(Model.GroupName ?? "Көрсетілмеген")</dd></div></dl></section>

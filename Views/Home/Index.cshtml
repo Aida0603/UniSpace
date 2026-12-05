@@ -1,0 +1,16 @@
+@model DashboardViewModel
+@{ ViewData["Title"] = "Басқару панелі"; }
+<div class="page-heading d-flex justify-content-between align-items-start flex-wrap gap-3">
+    <div><p class="eyebrow">Университетті басқару жүйесі</p><h1>Қайырлы күн, Aida!</h1><p>Студенттер туралы негізгі көрсеткіштер мен соңғы жазбалар.</p></div>
+    <div class="d-flex gap-2"><a class="btn btn-outline-primary" asp-controller="Students" asp-action="Index">Студенттер тізімі</a>@if (User.IsInRole("Admin")) { <a class="btn btn-primary" asp-controller="Students" asp-action="Create">Студент қосу</a> }</div>
+</div>
+<div class="row g-3 stats-grid">
+    <div class="col-6 col-lg-3"><div class="stat-card"><span>Жалпы студент</span><strong>@Model.StudentCount</strong></div></div>
+    <div class="col-6 col-lg-3"><div class="stat-card"><span>Мамандықтар</span><strong>@Model.SpecialtyCount</strong></div></div>
+    <div class="col-6 col-lg-3"><div class="stat-card"><span>Аватары бар</span><strong>@Model.WithAvatarCount</strong></div></div>
+    <div class="col-6 col-lg-3"><div class="stat-card"><span>Аватары жоқ</span><strong>@Model.WithoutAvatarCount</strong></div></div>
+</div>
+<section class="content-card mt-4"><div class="card-heading"><div><h2>Соңғы қосылған студенттер</h2><p>Дерекқордағы ең жаңа бес жазба</p></div><a asp-controller="Students" asp-action="Index">Барлығын көру →</a></div>
+<div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Студент</th><th>Мамандығы</th><th>Курс</th><th>Топ</th></tr></thead><tbody>
+@foreach (var student in Model.RecentStudents) { <tr><td><a class="student-link" asp-controller="Students" asp-action="Details" asp-route-id="@student.Id"><span class="avatar avatar-sm initials">@(student.FirstName[0])@(student.LastName[0])</span><span>@student.FirstName @student.LastName</span></a></td><td>@student.Specialty</td><td>@student.Course</td><td>@student.GroupName</td></tr> }
+</tbody></table></div></section>

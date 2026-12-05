@@ -1,0 +1,4 @@
+@model EditStudentViewModel
+@{ ViewData["Title"] = "Студентті өңдеу"; }
+<div class="page-heading"><p class="eyebrow">#@Model.Id жазба</p><h1>Студентті өңдеу</h1><p>Жаңа сурет таңдалмаса, бұрынғы аватар сақталады.</p></div><form method="post" enctype="multipart/form-data" class="content-card form-card"><input asp-for="Id" type="hidden" /><partial name="_StudentForm" model="Model" /></form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

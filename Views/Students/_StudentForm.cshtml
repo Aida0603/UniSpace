@@ -1,0 +1,10 @@
+@model CreateStudentViewModel
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+<div class="row g-4"><div class="col-lg-8"><div class="row g-3">
+<div class="col-md-6"><label asp-for="FirstName" class="form-label"></label><input asp-for="FirstName" class="form-control" /><span asp-validation-for="FirstName" class="text-danger"></span></div>
+<div class="col-md-6"><label asp-for="LastName" class="form-label"></label><input asp-for="LastName" class="form-control" /><span asp-validation-for="LastName" class="text-danger"></span></div>
+<div class="col-12"><label asp-for="Specialty" class="form-label"></label><input asp-for="Specialty" class="form-control" list="specialties" /><datalist id="specialties"><option>Ақпараттық технологиялар</option><option>Бағдарламалық инженерия</option><option>Ақпараттық қауіпсіздік</option><option>Компьютерлік ғылымдар</option><option>Графикалық дизайн</option><option>Экономика</option><option>Математика</option></datalist><span asp-validation-for="Specialty" class="text-danger"></span></div>
+<div class="col-md-6"><label asp-for="Course" class="form-label"></label><input asp-for="Course" class="form-control" /><span asp-validation-for="Course" class="text-danger"></span></div>
+<div class="col-md-6"><label asp-for="GroupName" class="form-label"></label><input asp-for="GroupName" class="form-control" /><span asp-validation-for="GroupName" class="text-danger"></span></div>
+</div></div><div class="col-lg-4"><label asp-for="ProfileImage" class="form-label"></label><div class="upload-box"><div id="previewFallback" class="avatar avatar-xl initials">Фото</div><img id="imagePreview" class="avatar avatar-xl d-none" alt="Алдын ала көру" /><input asp-for="ProfileImage" class="form-control mt-3" type="file" accept="image/jpeg,image/png" data-image-preview /><p>JPEG немесе PNG · ең көбі 2 МБ</p></div><span asp-validation-for="ProfileImage" class="text-danger"></span></div></div>
+<div class="form-actions"><a class="btn btn-outline-secondary" asp-action="Index">Бас тарту</a><button class="btn btn-primary" type="submit">Сақтау</button></div>
